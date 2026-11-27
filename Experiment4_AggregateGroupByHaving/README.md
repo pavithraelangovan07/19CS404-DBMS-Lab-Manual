@@ -1,5 +1,6 @@
 # Experiment 4: Aggregate Functions, Group By and Having Clause
-
+## NAME:E.PAVITHRA
+## REG NO:212224220072
 ## AIM
 To study and implement aggregate functions, GROUP BY, and HAVING clause with suitable examples.
 
@@ -38,123 +39,347 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+How many medical records were created in each month?
+
+Sample table:MedicalRecords Table
+
+
+
+For example:
+
+Result
+Month       TotalRecords
+----------  ------------
+2023-12     2
+2024-01     6
+2024-02     2
+
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT strftime('%Y-%m',Date) AS Month,COUNT(RecordID) AS TotalRecords
+FROM MedicalRecords
+GROUP BY Month
+ORDER BY Month;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="846" height="472" alt="image" src="https://github.com/user-attachments/assets/40e662f7-0f78-4211-a09d-4681b48f542d" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+How many appointments are scheduled for each doctor?
+
+Sample table:Appointments Table
+
+
+
+For example:
+
+Result
+DoctorID    TotalAppointments
+----------  -----------------
+3           3
+4           2
+6           1
+7           3
+10          1
+
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT DoctorID,COUNT(AppointmentID) AS TotalAppointments
+FROM Appointments
+GROUP BY DoctorID;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="971" height="731" alt="image" src="https://github.com/user-attachments/assets/55ff6c48-1d42-4b14-8616-dea9ff5e8cda" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+What is the count of male and female patients?
+
+Sample table: Patients Table
+
+
+
+For example:
+
+Result
+Gender      TotalPatients
+----------  -------------
+Female      5
+Male        5
+
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT Gender,COUNT(PatientID) AS TotalPatients
+FROM Patients
+GROUP BY Gender;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="833" height="497" alt="image" src="https://github.com/user-attachments/assets/b0c404fe-a18b-4616-93fe-6d63ba7a67aa" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to find  how many employees work in California?
+
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
+ 
+
+For example:
+
+Result
+employees_in_california
+-----------------------
+2
+
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT COUNT(id) AS employees_in_california
+FROM employee
+WHERE city='California';
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="762" height="428" alt="image" src="https://github.com/user-attachments/assets/2989e479-6cad-4b87-97b6-a8cb4306ccaa" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to Calculate the average email length (in characters) for people who lives in Mumbai city
+
+Table: customer
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT   
+city        TEXT
+email       TEXT
+phone       INTEGER
+For example:
+
+Result
+avg_email_length_below_30
+-------------------------
+14.0
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT AVG(LENGTH(email)) AS avg_email_length_below_30
+FROM customer
+WHERE city='Mumbai';
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="836" height="332" alt="image" src="https://github.com/user-attachments/assets/63c0f444-bbfc-47fd-a996-d89cce2a48ac" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to find the number of employees who are having the same age removing the duplicate values.
+
+Sample table: employee
+
+id
+
+name
+
+age
+
+address
+
+salary
+
+1
+
+Paul
+
+32
+
+California
+
+20000
+
+4
+
+Mark
+
+25
+
+Richtown
+
+65000
+
+5
+
+David
+
+27
+
+Texas
+
+85000
+
+ 
+
+For example:
+
+Result
+COUNT
+----------
+4
+
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT COUNT(DISTINCT age ) AS COUNT
+FROM employee;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="536" height="420" alt="image" src="https://github.com/user-attachments/assets/445869a8-f1ae-492e-ac6a-2c0918044517" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to find how many employees have an income greater than 50K?
+
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
+For example:
+
+Result
+employees_count
+---------------
+8
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT COUNT(*) AS employees_count
+FROM employee
+WHERE income>50000;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="770" height="452" alt="image" src="https://github.com/user-attachments/assets/177820a2-0473-4d8c-81a4-0fefa97a1ed9" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write the SQL query that achieves the grouping of data by age intervals using the expression (age/5)5, calculates the average age for each group, and excludes groups where the average age is not less than 24.
+
+Sample table: customer1
+
+
+
+For example:
+
+Result
+age_group   AVG(age)
+----------  ----------
+20          23.0
+
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT (age/5)*5 AS age_group,AVG(age) AS "AVG(age)"
+FROM customer1
+GROUP BY age_group
+HAVING AVG(age)<24;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="723" height="427" alt="image" src="https://github.com/user-attachments/assets/e56de0f3-a6f7-46b9-bd5d-cfa420e81304" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write the SQL query that achieves the grouping of data by age, calculates the minimum income for each age group, and includes only those age groups where the minimum income is less than 400,000.
+
+Sample table: employee
+
+
+
+For example:
+
+Result
+age         MIN(income)
+----------  -----------
+32          200000
+40          350000
+
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT age,MIN(Income) AS "MIN(income)"
+FROM employee
+GROUP BY age
+HAVING MIN(Income)<400000;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="783" height="512" alt="image" src="https://github.com/user-attachments/assets/97ba2584-7c12-47d0-94e5-45f8221e7025" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write the SQL query that performs grouping by age groups and displays the maximum salary for each group, excluding groups where the maximum salary is not greater than 8000. 
+
+Note: Calculate the age group as multiples of 5.
+
+Eg., 20,22,23 comes in age group 20. 
+
+25,27,29 comes in age group 25.
+
+Sample table: customer1
+
+
+
+For example:
+
+Result
+age_group   MAX(salary)
+----------  -----------
+20          10000
+25          8500
+
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT (age/5)*5 AS age_group,MAX(salary) AS "MAX(salary)"
+FROM customer1
+GROUP BY age_group
+HAVING MAX(salary)>8000;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="720" height="467" alt="image" src="https://github.com/user-attachments/assets/edc281c6-9f85-409c-a2c6-4792c9a4c893" />
+
+<img width="1917" height="1147" alt="image" src="https://github.com/user-attachments/assets/e032097e-2acb-464d-a176-bc01768f9318" />
 
 
 ## RESULT
