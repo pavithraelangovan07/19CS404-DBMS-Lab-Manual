@@ -1,5 +1,6 @@
 # Experiment 8: PL/SQL Cursor Programs
-
+## NAME:PAVITHRA E
+## REG NO:212224220072
 ## AIM
 To write and execute PL/SQL programs using cursors and exception handling to manage runtime errors effectively and display appropriate messages.
 
@@ -75,9 +76,52 @@ END;
 - Insert some sample data into the table.
 - Use a simple cursor to fetch and display employee names and designations.
 - Implement exception handling to catch the relevant exceptions and display appropriate messages.
+```
+SET SERVEROUTPUT ON;
 
+DECLARE
+    CURSOR emp_cursor IS
+        SELECT emp_name, designation
+        FROM employees;
+
+    v_name employees.emp_name%TYPE;
+    v_designation employees.designation%TYPE;
+    v_count NUMBER := 0;
+
+BEGIN
+    OPEN emp_cursor;
+
+    LOOP
+        FETCH emp_cursor INTO v_name, v_designation;
+
+        EXIT WHEN emp_cursor%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(
+            'Name: ' || v_name ||
+            ' Designation: ' || v_designation
+        );
+
+        v_count := v_count + 1;
+    END LOOP;
+
+    CLOSE emp_cursor;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('No employees found.');
+
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+```
 **Output:**  
 The program should display the employee details or an error message.
+<img width="1461" height="542" alt="image" src="https://github.com/user-attachments/assets/f08df9ae-1396-4b76-88f8-bf67833e25e6" />
 
 ---
 
@@ -94,9 +138,45 @@ The program should display the employee details or an error message.
 - Insert sample salary values for the employees.
 - Use a parameterized cursor to accept a salary range as input and fetch employees within that range.
 - Implement exception handling to catch and display relevant error messages.
+```
+SET SERVEROUTPUT ON;
 
+DECLARE
+    CURSOR emp_cursor (min_sal NUMBER, max_sal NUMBER) IS
+        SELECT emp_id, emp_name, salary
+        FROM employees
+        WHERE salary BETWEEN min_sal AND max_sal;
+
+    v_count NUMBER := 0;
+
+BEGIN
+    FOR emp IN emp_cursor(25000, 40000)
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            'ID: ' || emp.emp_id ||
+            ' Name: ' || emp.emp_name ||
+            ' Salary: ' || emp.salary
+        );
+
+        v_count := v_count + 1;
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employees found in this salary range.');
+
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+```
 **Output:**  
 The program should display the employee details within the specified salary range or an error message if no data is found.
+<img width="492" height="145" alt="image" src="https://github.com/user-attachments/assets/24a1844d-2509-4f62-aabf-4a1d53944175" />
 
 ---
 
@@ -113,9 +193,42 @@ The program should display the employee details within the specified salary rang
 - Insert sample department numbers for employees.
 - Use a cursor FOR loop to fetch and display employee names along with their department numbers.
 - Implement exception handling to catch the relevant exceptions.
+```
+SET SERVEROUTPUT ON;
 
+DECLARE
+    v_count NUMBER := 0;
+
+BEGIN
+    FOR emp IN (
+        SELECT emp_name, dept_no
+        FROM employees
+    )
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            'Employee Name: ' || emp.emp_name ||
+            ' Department Number: ' || emp.dept_no
+        );
+
+        v_count := v_count + 1;
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employees found.');
+
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+```
 **Output:**  
 The program should display employee names with their department numbers or the appropriate error message if no data is found.
+<img width="848" height="192" alt="image" src="https://github.com/user-attachments/assets/bd1e8940-a01e-4cfa-a85f-d2474d44ac21" />
 
 ---
 
@@ -132,9 +245,58 @@ The program should display employee names with their department numbers or the a
 - Insert sample data into the `employees` table.
 - Declare a cursor using `%ROWTYPE` to fetch complete rows from the `employees` table.
 - Implement exception handling to catch the relevant exceptions and display appropriate messages.
+```
+SET SERVEROUTPUT ON;
 
+DECLARE
+    CURSOR emp_cursor IS
+        SELECT emp_id, emp_name, designation, salary
+        FROM employees;
+
+    v_emp emp_cursor%ROWTYPE;
+
+    v_count NUMBER := 0;
+
+BEGIN
+    OPEN emp_cursor;
+
+    LOOP
+        FETCH emp_cursor INTO v_emp;
+
+        EXIT WHEN emp_cursor%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(
+            'ID: ' || v_emp.emp_id ||
+            ' Name: ' || v_emp.emp_name ||
+            ' Designation: ' || v_emp.designation ||
+            ' Salary: ' || v_emp.salary
+        );
+
+        v_count := v_count + 1;
+    END LOOP;
+
+    CLOSE emp_cursor;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employee records found.');
+
+    WHEN OTHERS THEN
+        IF emp_cursor%ISOPEN THEN
+            CLOSE emp_cursor;
+        END IF;
+
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+```
 **Output:**  
 The program should display employee records or the appropriate error message if no data is found.
+<img width="752" height="198" alt="image" src="https://github.com/user-attachments/assets/2e6a3376-4a7e-4732-85ab-da3edb622c0b" />
 
 ---
 
@@ -151,9 +313,54 @@ The program should display employee records or the appropriate error message if 
 - Insert sample data into the `employees` table with different department numbers.
 - Use a cursor with the `FOR UPDATE` clause to lock the rows of employees in a specific department and update their salary.
 - Implement exception handling to handle `NO_DATA_FOUND` or other errors that may occur.
+```
+SET SERVEROUTPUT ON;
 
+DECLARE
+    CURSOR emp_cursor IS
+        SELECT emp_id, emp_name, salary
+        FROM employees
+        WHERE dept_no = 10
+        FOR UPDATE OF salary;
+
+    v_count NUMBER := 0;
+
+BEGIN
+    FOR emp IN emp_cursor
+    LOOP
+        UPDATE employees
+        SET salary = salary + 5000
+        WHERE CURRENT OF emp_cursor;
+
+        DBMS_OUTPUT.PUT_LINE(
+            'Employee: ' || emp.emp_name ||
+            ' Old Salary: ' || emp.salary ||
+            ' New Salary: ' || (emp.salary + 5000)
+        );
+
+        v_count := v_count + 1;
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+    COMMIT;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('Error: No employees found in the department.');
+
+    WHEN OTHERS THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+```
 **Output:**  
 The program should update employee salaries and display a message, or it should display an error message if no data is found.
+<img width="946" height="106" alt="image" src="https://github.com/user-attachments/assets/a6c85482-8f80-4472-879b-a77d7bb71283" />
 
 ---
 
